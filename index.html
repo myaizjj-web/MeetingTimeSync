@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MeetingTimeSync - 粘贴 Google Meeting 链接，一键生成多时区会议时间，方便团队跨时区协作">
+    <title>MeetingTimeSync — 多时区会议时间生成器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🌐</span>
+                <h1>MeetingTimeSync</h1>
+            </div>
+            <p class="tagline">粘贴 Google 会议通知 · 自动识别时间与链接 · 多时区一键转换</p>
+            <button class="theme-toggle" id="themeToggle" title="切换主题">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <!-- Link Input -->
+            <div class="input-card glass-card">
+                <div class="card-header">
+                    <span class="card-icon">🧠</span>
+                    <h2>智能解析 (粘贴会议通知)</h2>
+                </div>
+                <div class="smart-parse-group">
+                    <textarea id="smartParseInput" placeholder="在此粘贴会议标题、时间、时区和链接...
+例如:
+第二期 Mini-Hackathon
+Saturday, 28 March · 2:00 – 3:30pm
+Time zone: Europe/Brussels
+Link: https://meet.google.com/voc-xyhg-gyq"></textarea>
+                    <button class="btn btn-primary" id="smartParseBtn">
+                        <span class="btn-icon">🔍</span>
+                        自动识别并填充
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hidden fields for programmatic use -->
+            <input type="hidden" id="meetingDate">
+            <input type="hidden" id="meetingTime">
+            <input type="hidden" id="meetingTitle">
+            <input type="hidden" id="meetingLink">
+            <select id="sourceTimezone" style="display:none;">
+                <option value="Europe/Berlin">Europe/Berlin</option>
+                <option value="Europe/Brussels">Europe/Brussels</option>
+                <option value="Asia/Shanghai">Asia/Shanghai</option>
+                <option value="Asia/Taipei">Asia/Taipei</option>
+                <option value="America/Edmonton">America/Edmonton</option>
+                <option value="America/New_York">America/New_York</option>
+                <option value="America/Chicago">America/Chicago</option>
+                <option value="America/Los_Angeles">America/Los_Angeles</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Asia/Tokyo">Asia/Tokyo</option>
+                <option value="Asia/Seoul">Asia/Seoul</option>
+                <option value="Asia/Kolkata">Asia/Kolkata</option>
+                <option value="Australia/Sydney">Australia/Sydney</option>
+                <option value="Pacific/Auckland">Pacific/Auckland</option>
+                <option value="UTC">UTC</option>
+            </select>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-card glass-card">
+                <div class="card-header">
+                    <span class="card-icon">📋</span>
+                    <h2>转换结果</h2>
+                    <div class="copy-actions">
+                        <select id="formatSelect" class="format-select">
+                            <option value="plain">纯文本</option>
+                            <option value="markdown">Markdown</option>
+                        </select>
+                        <button class="btn btn-copy" id="copyBtn">
+                            <span class="copy-icon">📋</span>
+                            <span class="copy-text">复制文本</span>
+                        </button>
+                        <button class="btn btn-share" id="shareLinkBtn">
+                            <span class="share-icon">🔗</span>
+                            <span class="share-text">复制链接</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Meeting Info -->
+                <div class="meeting-info" id="meetingInfo" style="display: none;">
+                    <div class="meeting-title" id="meetingTitleDisplay"></div>
+                    <div class="meeting-link" id="meetingLinkDisplay"></div>
+                </div>
+
+                <!-- Time Results -->
+                <div class="time-results" id="timeResults"></div>
+            </div>
+        </section>
+
+        <!-- Timezone Settings -->
+        <section class="settings-section">
+            <div class="settings-card glass-card">
+                <div class="card-header" id="settingsToggle">
+                    <span class="card-icon">⚙️</span>
+                    <h2>时区设置</h2>
+                    <span class="toggle-arrow" id="settingsArrow">▼</span>
+                </div>
+                <div class="settings-content" id="settingsContent">
+                    <!-- Active Timezones -->
+                    <div class="active-timezones">
+                        <h3>当前显示时区</h3>
+                        <div class="timezone-chips" id="activeTimezones"></div>
+                    </div>
+
+                    <!-- Add Timezone -->
+                    <div class="add-timezone">
+                        <h3>添加时区</h3>
+                        <div class="search-group">
+                            <input type="text" id="tzSearch" placeholder="搜索城市或时区...">
+                        </div>
+                        <div class="timezone-list" id="tzList"></div>
+                    </div>
+
+                    <button class="btn btn-reset" id="resetTz">
+                        恢复默认时区
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>MeetingTimeSync · 跨时区会议时间协调工具 · 搭配 <a href="#" target="_blank">TimeAlign</a> 使用更佳</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
