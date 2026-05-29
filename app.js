@@ -73,6 +73,7 @@ const tzList = $('#tzList');
 const resetTzBtn = $('#resetTz');
 const smartParseInput = $('#smartParseInput');
 const smartParseBtn = $('#smartParseBtn');
+const generateBtn = $('#generateBtn');
 const toast = $('#toast');
 
 // ---- Initialization ----
@@ -95,6 +96,14 @@ function init() {
     tzSearch.addEventListener('input', renderTimezoneList);
     resetTzBtn.addEventListener('click', resetTimezones);
     smartParseBtn.addEventListener('click', smartParse);
+    generateBtn.addEventListener('click', generateTimes);
+
+    // Re-generate live when the user adjusts the manual fields
+    [meetingDate, meetingTime, sourceTimezone].forEach((el) =>
+        el.addEventListener('change', () => {
+            if (meetingDate.value && meetingTime.value) generateTimes();
+        })
+    );
 
     // Allow Enter key (Ctrl+Enter) in textarea to trigger parse
     smartParseInput.addEventListener('keydown', (e) => {
@@ -646,11 +655,21 @@ function smartParse() {
     if (foundTz) { sourceTimezone.value = foundTz; updatedCount++; }
     if (foundLink && meetingLink) { meetingLink.value = foundLink; updatedCount++; }
 
-    if (updatedCount > 0) {
+    const haveDateTime = meetingDate.value && meetingTime.value;
+
+    if (updatedCount > 0 && haveDateTime) {
+        // Full notice parsed — show results right away.
         showToast(`✅ 已成功解析并填充 ${updatedCount} 项信息`);
-        generateTimes(); // Auto-generate results
+        generateTimes();
+    } else if (updatedCount > 0) {
+        // We picked up a link/title but the text has no date or time
+        // (e.g. only a bare Google Meet link was pasted). Guide the user to
+        // fill the time manually instead of throwing a contradictory error.
+        showToast('🔗 已识别链接，但通知里没有日期/时间，请在下方「会议时间」手动填写');
+        meetingDate.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!meetingTime.value) meetingTime.focus();
     } else {
-        showToast('❌ 未能识别出会议信息，请检查格式');
+        showToast('❌ 未能识别出会议信息，请检查格式，或在下方「会议时间」手动填写');
     }
 }
 

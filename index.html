@@ -46,28 +46,56 @@ Link: https://meet.google.com/voc-xyhg-gyq"></textarea>
                 </div>
             </div>
 
-            <!-- Hidden fields for programmatic use -->
-            <input type="hidden" id="meetingDate">
-            <input type="hidden" id="meetingTime">
-            <input type="hidden" id="meetingTitle">
-            <input type="hidden" id="meetingLink">
-            <select id="sourceTimezone" style="display:none;">
-                <option value="Europe/Berlin">Europe/Berlin</option>
-                <option value="Europe/Brussels">Europe/Brussels</option>
-                <option value="Asia/Shanghai">Asia/Shanghai</option>
-                <option value="Asia/Taipei">Asia/Taipei</option>
-                <option value="America/Edmonton">America/Edmonton</option>
-                <option value="America/New_York">America/New_York</option>
-                <option value="America/Chicago">America/Chicago</option>
-                <option value="America/Los_Angeles">America/Los_Angeles</option>
-                <option value="Europe/London">Europe/London</option>
-                <option value="Asia/Tokyo">Asia/Tokyo</option>
-                <option value="Asia/Seoul">Asia/Seoul</option>
-                <option value="Asia/Kolkata">Asia/Kolkata</option>
-                <option value="Australia/Sydney">Australia/Sydney</option>
-                <option value="Pacific/Auckland">Pacific/Auckland</option>
-                <option value="UTC">UTC</option>
-            </select>
+            <!-- Manual / detected meeting fields -->
+            <div class="input-card glass-card">
+                <div class="card-header">
+                    <span class="card-icon">📝</span>
+                    <h2>会议时间</h2>
+                </div>
+                <p class="field-hint">智能解析会自动填这里。如果你只粘贴了会议链接(没有时间),直接在这里手动选日期和时间即可。</p>
+                <div class="manual-grid">
+                    <label class="field">
+                        <span>日期</span>
+                        <input type="date" id="meetingDate">
+                    </label>
+                    <label class="field">
+                        <span>时间</span>
+                        <input type="time" id="meetingTime">
+                    </label>
+                    <label class="field">
+                        <span>所在时区</span>
+                        <select id="sourceTimezone">
+                            <option value="Europe/Berlin">Europe/Berlin</option>
+                            <option value="Europe/Brussels">Europe/Brussels</option>
+                            <option value="Asia/Shanghai">Asia/Shanghai (北京)</option>
+                            <option value="Asia/Taipei">Asia/Taipei</option>
+                            <option value="America/Edmonton">America/Edmonton</option>
+                            <option value="America/New_York">America/New_York</option>
+                            <option value="America/Chicago">America/Chicago</option>
+                            <option value="America/Los_Angeles">America/Los_Angeles</option>
+                            <option value="Europe/London">Europe/London</option>
+                            <option value="Asia/Tokyo">Asia/Tokyo</option>
+                            <option value="Asia/Seoul">Asia/Seoul</option>
+                            <option value="Asia/Kolkata">Asia/Kolkata</option>
+                            <option value="Australia/Sydney">Australia/Sydney</option>
+                            <option value="Pacific/Auckland">Pacific/Auckland</option>
+                            <option value="UTC">UTC</option>
+                        </select>
+                    </label>
+                    <label class="field field-full">
+                        <span>标题 (可选)</span>
+                        <input type="text" id="meetingTitle" placeholder="会议名称">
+                    </label>
+                    <label class="field field-full">
+                        <span>链接 (可选)</span>
+                        <input type="text" id="meetingLink" placeholder="https://meet.google.com/...">
+                    </label>
+                </div>
+                <button class="btn btn-primary" id="generateBtn">
+                    <span class="btn-icon">🕐</span>
+                    生成多时区时间
+                </button>
+            </div>
         </section>
 
         <!-- Results Section -->
